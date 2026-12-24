@@ -62,13 +62,11 @@ if type(shared) == "table" then
 end
 local genv = setmetatable({}, {
     __index = function(_, k)
-        local v = rawget(genv_raw, k)
+        local v = ler_global(k)
         if v ~= nil then return v end
-        v = base[k]
-        if v == nil then
-            v = ler_global(k)
-        end
-        return v
+        v = rawget(genv_raw, k)
+        if v ~= nil then return v end
+        return base[k]
     end,
     __newindex = function(_, k, v)
         rawset(genv_raw, k, v)

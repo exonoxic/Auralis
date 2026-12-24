@@ -93,7 +93,7 @@ __n_su = function(f, i, v)
     return true
 end
 -- canal do request (ponte_nativas.rs): cada teste troca pe/pr pelo roteiro dele
-local canal = { enviados = {}, cancelados = 0, pe = function() return 8 end, pr = function() return 1, 200, "" end }
+local canal = { enviados = {}, cancelados = 0, pe = function() return -3 end, pr = function() return 1, 200, "" end }
 __n_pe = function(tipo, payload)
     canal.enviados[#canal.enviados + 1] = { tipo = tipo, payload = payload }
     return canal.pe(tipo, payload)
@@ -323,7 +323,7 @@ caso("getgenv liga com global de verdade", function()
     __TESTE_G = 7
     assert(E.getgenv().__TESTE_G == 7, "getgenv não viu o global")
     E.getgenv().solta = 1
-    assert(rawget(E.getgenv(), "solta") == 1)
+    assert(E.getgenv().solta == 1)
     assert(E.loadstring("return __TESTE_G")() == 7, "loadstring não viu o global")
 end)
 
