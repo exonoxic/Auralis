@@ -11,7 +11,7 @@
   height: var(--altura-barra);
   padding: 0 8px 0 10px;
   border-bottom: 1px solid color-mix(in srgb, var(--borda) 70%, transparent);
-  background: color-mix(in srgb, var(--painel-solido) 82%, transparent);
+  background: color-mix(in srgb, var(--painel-solido) 72%, transparent);
   -webkit-backdrop-filter: blur(var(--desfoque));
   backdrop-filter: blur(var(--desfoque));
   user-select: none;
