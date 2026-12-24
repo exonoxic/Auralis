@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="Licença: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
+  <a href="LICENSE"><img alt="Licença: GPLv3" src="https://img.shields.io/badge/license-GPLv3-blue.svg"></a>
   <img alt="UNC" src="https://img.shields.io/badge/UNC-58%2F83-informational.svg">
 </p>
 
@@ -27,7 +27,7 @@
 
 Executa Luau dentro do cliente Roblox Android x86_64 rodando no Mocktail no Linux. O script entra pela memória do processo que já está aberto: sem root, sem DLL, sem cliente modificado. O motor compila o script com o mesmo Luau da VM do cliente, traduz o bytecode para os opcodes deste build e chama o `luau_load` e o `luaD_call` reais do cliente.
 
-> **Auralis** é um fork modificado do [Luaria](https://github.com/VitzS7/luaria) (MIT). Copyright original (c) 2026 Luaria contributors; veja [LICENSE](LICENSE) e [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Os binários e caminhos internos mantêm os nomes `luaria` por compatibilidade.
+> **Auralis** é um fork modificado do [Luaria](https://github.com/VitzS7/luaria). O Auralis é distribuído sob a GNU GPL v3.0 ou posterior (`GPL-3.0-or-later`); o código original do Luaria continua sob a licença MIT, preservada em [LICENSES/Luaria-MIT.txt](LICENSES/Luaria-MIT.txt). Veja [LICENSE](LICENSE), [NOTICE](NOTICE) e [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Os binários e caminhos internos mantêm os nomes `luaria` por compatibilidade.
 
 ## Status
 
@@ -147,7 +147,9 @@ cd assets/ui && npm ci && npm run build
 
 ## Licença e terceiros
 
-Código sob [MIT](LICENSE). Auralis é um fork modificado do [Luaria](https://github.com/VitzS7/luaria), dos Luaria contributors; o aviso de copyright MIT original foi preservado em `LICENSE`. Bibliotecas de terceiros e seus textos de licença em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+O Auralis é licenciado sob a **GNU General Public License v3.0 ou posterior** (`GPL-3.0-or-later`). Você pode redistribuir e/ou modificar sob os termos da GPL; qualquer versão modificada distribuída deve permanecer sob a mesma licença. Veja [LICENSE](LICENSE) e [NOTICE](NOTICE).
+
+Auralis é um fork modificado do [Luaria](https://github.com/VitzS7/luaria), dos Luaria contributors; o código original do Luaria continua sob a licença MIT e seu aviso está preservado em [LICENSES/Luaria-MIT.txt](LICENSES/Luaria-MIT.txt). A release v1.0.0 continua disponível sob MIT. Bibliotecas de terceiros e seus textos de licença em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Atualizações automáticas
 

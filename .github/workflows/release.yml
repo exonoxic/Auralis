@@ -41,6 +41,9 @@ jobs:
           cp assets/icons/48.png assets/icons/64.png assets/icons/128.png assets/icons/256.png assets/icons/512.png "$DIST/icons/"
           cp assets/luaria.svg "$DIST/luaria.svg"
           cp assets/logo.png "$DIST/logo.png"
+          cp LICENSE NOTICE THIRD_PARTY_NOTICES.md "$DIST/"
+          mkdir -p "$DIST/LICENSES"
+          cp LICENSES/Luaria-MIT.txt "$DIST/LICENSES/Luaria-MIT.txt"
           tar -C dist -czf auralis-linux-x86_64.tar.gz auralis
           sha256sum auralis-linux-x86_64.tar.gz > SHA256SUMS
 

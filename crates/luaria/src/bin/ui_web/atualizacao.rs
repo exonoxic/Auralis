@@ -575,6 +575,25 @@ fn instalar_pacote(base: &Path, bin_dst: &Path, data: &Path) -> Result<(), Strin
         stage_copia(&svg_src, &tmp, 0o644)?;
         pendentes.push((tmp, dir.join("luaria.svg")));
     }
+    for nome in ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"] {
+        let src = base.join(nome);
+        if !src.is_file() {
+            continue;
+        }
+        let dir = data.join("doc/auralis");
+        fs::create_dir_all(&dir).map_err(|e| format!("create {}: {e}", dir.display()))?;
+        let tmp = dir.join(format!(".{nome}.auralis-update"));
+        stage_copia(&src, &tmp, 0o644)?;
+        pendentes.push((tmp, dir.join(nome)));
+    }
+    let mit_src = base.join("LICENSES/Luaria-MIT.txt");
+    if mit_src.is_file() {
+        let dir = data.join("doc/auralis/LICENSES");
+        fs::create_dir_all(&dir).map_err(|e| format!("create {}: {e}", dir.display()))?;
+        let tmp = dir.join(".Luaria-MIT.txt.auralis-update");
+        stage_copia(&mit_src, &tmp, 0o644)?;
+        pendentes.push((tmp, dir.join("Luaria-MIT.txt")));
+    }
 
     for (tmp, dst) in &pendentes {
         if let Err(e) = fs::rename(tmp, dst) {
@@ -986,6 +1005,11 @@ bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb  auralis-linux-
         fs::write(raiz.join("pkg/auralis/bin/luaria-cli"), b"cli fake").unwrap();
         fs::write(raiz.join("pkg/auralis/icons/48.png"), b"png").unwrap();
         fs::write(raiz.join("pkg/auralis/luaria.svg"), b"<svg/>").unwrap();
+        fs::write(raiz.join("pkg/auralis/LICENSE"), b"GPL-3.0-or-later").unwrap();
+        fs::write(raiz.join("pkg/auralis/NOTICE"), b"NOTICE").unwrap();
+        fs::write(raiz.join("pkg/auralis/THIRD_PARTY_NOTICES.md"), b"notices").unwrap();
+        fs::create_dir_all(raiz.join("pkg/auralis/LICENSES")).unwrap();
+        fs::write(raiz.join("pkg/auralis/LICENSES/Luaria-MIT.txt"), b"MIT").unwrap();
         let arquivo_tar = raiz.join(ASSET);
         let saida_tar = Command::new("tar")
             .arg("-C")
@@ -1074,6 +1098,8 @@ bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb  auralis-linux-
         assert_eq!(fs::read(raiz.join("bin/luaria-cli")).unwrap(), b"cli fake");
         assert!(raiz.join("data/icons/hicolor/48x48/apps/luaria.png").is_file());
         assert!(raiz.join("data/icons/hicolor/scalable/apps/luaria.svg").is_file());
+        assert_eq!(fs::read(raiz.join("data/doc/auralis/LICENSE")).unwrap(), b"GPL-3.0-or-later");
+        assert!(raiz.join("data/doc/auralis/LICENSES/Luaria-MIT.txt").is_file());
 
         for chave in [
             "AURALIS_UPDATE_API",

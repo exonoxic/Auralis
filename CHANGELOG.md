@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Relicensed Auralis under the GNU General Public License v3.0 or later (GPL-3.0-or-later). The original Luaria MIT notice is preserved in `LICENSES/Luaria-MIT.txt`; Auralis 1.0.0 remains available under MIT.
+- Release archives now include the license and third-party notices.
+
 ## 1.0.0
 
 First public Auralis release.

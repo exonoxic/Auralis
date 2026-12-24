@@ -66,7 +66,7 @@ end
 -- Identidade ----------------------------------------------------------------
 
 publicar("identifyexecutor", marcar(function()
-    return "auralis", "1.0.0"
+    return "auralis", "1.1.0"
 end))
 publicar("getexecutorname", env.identifyexecutor)
 

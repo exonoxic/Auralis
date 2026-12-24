@@ -1,7 +1,8 @@
 {
   "name": "luaria-ui",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "license": "GPL-3.0-or-later",
   "description": "UI webview do executor Auralis",
   "scripts": {
     "build": "esbuild src/app.js --bundle --minify --format=iife --target=es2020 --outfile=app.js"

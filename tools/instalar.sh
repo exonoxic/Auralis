@@ -30,6 +30,10 @@ else
     echo "aviso: $ORIGEM/luaria-gtk não existe; a UI GTK pura ficou de fora" >&2
 fi
 install -m 0644 assets/luaria.svg "$ICONES/luaria.svg"
+DOCS="$DADOS/doc/auralis"
+install -d "$DOCS/LICENSES"
+install -m 0644 LICENSE NOTICE THIRD_PARTY_NOTICES.md "$DOCS/"
+install -m 0644 LICENSES/Luaria-MIT.txt "$DOCS/LICENSES/"
 
 # PNGs para menus/docks que não leem SVG (o hicolor espera bitmap nos tamanhos)
 converter_svg() { # $1 origem, $2 destino, $3 lado em px
@@ -96,6 +100,7 @@ echo "  $BIN/luaria (webview)"
 if [ -x "$BIN/luaria-gtk" ]; then echo "  $BIN/luaria-gtk (fallback GTK puro)"; fi
 echo "  $BIN/luaria-cli"
 echo "  $ICONES/luaria.svg"
+echo "  $DOCS (license and notices)"
 if [ "$PNGS" -gt 0 ]; then
     echo "  $DADOS/icons/hicolor/(48, 64, 128, 256, 512) apps/luaria.png ($PNGS tamanhos)"
 fi

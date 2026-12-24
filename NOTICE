@@ -1,0 +1,20 @@
+Auralis
+Copyright (C) 2026 Auralis contributors
+
+Auralis is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+Auralis is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with
+Auralis. If not, see <https://www.gnu.org/licenses/>. The full license text is
+in LICENSE.
+
+Auralis is a modified fork of Luaria (https://github.com/VitzS7/luaria).
+The original Luaria code is licensed under the MIT License; its original
+copyright and permission notice are preserved in LICENSES/Luaria-MIT.txt and
+THIRD_PARTY_NOTICES.md.

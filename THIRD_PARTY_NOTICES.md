@@ -1,6 +1,6 @@
 # Third-party notices
 
-This file lists the third-party libraries that Luaria embeds or uses to build, with their license texts. The project's own license is in `LICENSE` (MIT).
+This file lists the third-party libraries that Auralis embeds or uses to build, with their license texts. Auralis's own license is in `LICENSE` (GPL-3.0-or-later); the upstream Luaria code remains MIT and its notice is preserved in section 0 and `LICENSES/Luaria-MIT.txt`.
 
 ## What is redistributed
 
@@ -14,6 +14,34 @@ This file lists the third-party libraries that Luaria embeds or uses to build, w
 - **GTK4 and WebKitGTK 6.0**: system libraries, dynamically linked by the binaries; they are not copied into the repository. License LGPL-2.1+ (GTK4) and LGPL-2.0+ (WebKitGTK); the texts ship with the source packages.
 - **esbuild** (MIT): build tool only (`npm run build`); it is not part of `app.js`.
 - **UNC test** (`scripts/unc_check.lua`): downloaded on demand, never committed; see section 5.
+
+## 0. Luaria upstream (MIT)
+
+Auralis is a modified fork of Luaria (https://github.com/VitzS7/luaria). The original Luaria code remains under the MIT License:
+
+```text
+MIT License
+
+Copyright (c) 2026 Luaria contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## 1. CodeMirror 6, Lezer and utilities (JavaScript, MIT)
 
