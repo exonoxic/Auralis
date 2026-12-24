@@ -28,29 +28,29 @@
 }
 
 :root {
-  --janela: #1a2130;
-  --painel: rgba(42, 49, 66, 0.7);
-  --painel-solido: #2a3142;
-  --superficie: #363e52;
-  --texto: #eef3f9;
-  --texto-suave: #aeb9c9;
-  --borda: #4b5670;
-  --acento: #8cc4d4;
-  --acento-suave: rgba(140, 196, 212, 0.16);
+  --janela: #0b111a;
+  --painel: rgba(18, 27, 41, 0.82);
+  --painel-solido: #121b29;
+  --superficie: #1b2738;
+  --texto: #edf4fb;
+  --texto-suave: #8d9db2;
+  --borda: #27364a;
+  --acento: #7cc8f5;
+  --acento-suave: rgba(124, 200, 245, 0.16);
   --acento-texto: #0b0e12;
   --raio: 12px;
-  --desfoque: 14px;
+  --desfoque: 18px;
   --fonte-ui: "IBM Plex Sans", system-ui, sans-serif;
   --fonte-titulo: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
   --fonte-mono: "IBM Plex Mono", ui-monospace, monospace;
   --fonte-editor: 13px;
-  --ok: #7bd389;
-  --erro: #ff7b72;
-  --aviso: #e7b75f;
+  --ok: #72d6a0;
+  --erro: #ff8078;
+  --aviso: #e9bc77;
   --fundo-imagem: none;
   --fundo-desfoque: 4px;
   --fundo-forca: 0.3;
-  --sombra: 0 18px 48px rgba(0, 0, 0, 0.35);
+  --sombra: 0 20px 50px rgba(0, 0, 0, 0.45);
   --altura-barra: 52px;
   --altura-console: 196px;
   color-scheme: dark;

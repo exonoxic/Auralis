@@ -32,32 +32,41 @@ export const TODOS_TOKENS = [...TOKENS, ...TOKENS_EDITOR];
 /** Valores que a sintaxe usa quando o tema não define a cor (mesmos de aplicarSintaxe). */
 export const SINTAXE_PADRAO = {
   dark: {
-    sin_keyword: "#A9D6E5",
-    sin_string: "#9BCE8A",
-    sin_number: "#E7B75F",
-    sin_comment: "#5D6A7A",
-    sin_funcao: "#D5E4F6",
-    sin_builtin: "#6FD3C4",
-    sin_operador: "#93A2B4",
+    sin_keyword: "#9CD5F8",
+    sin_string: "#A6D9A0",
+    sin_number: "#F0C27D",
+    sin_comment: "#5F7084",
+    sin_funcao: "#DCE9F8",
+    sin_builtin: "#72D6C8",
+    sin_operador: "#9AAABD",
   },
   light: {
-    sin_keyword: "#1F5FD0",
-    sin_string: "#3F7A34",
-    sin_number: "#9A6A12",
-    sin_comment: "#8A8F8B",
-    sin_funcao: "#243447",
-    sin_builtin: "#0F766E",
-    sin_operador: "#5A625F",
+    sin_keyword: "#1D5FA8",
+    sin_string: "#347A3F",
+    sin_number: "#9A6110",
+    sin_comment: "#7D8A99",
+    sin_funcao: "#1E2E42",
+    sin_builtin: "#0C7C72",
+    sin_operador: "#506176",
   },
 };
 
+// Auralis "Aurora Slate": deep neutral ink, low-chroma borders and a cool sky accent.
 const TOKENS_ESCUROS = {
-  window: "#1A2130",
-  panel: "#2A3142",
-  surface: "#363E52",
-  text: "#EEF3F9",
-  muted: "#AEB9C9",
-  border: "#4B5670",
+  window: "#0B111A",
+  panel: "#121B29",
+  surface: "#1B2738",
+  text: "#EDF4FB",
+  muted: "#8D9DB2",
+  border: "#27364A",
+  editor_fundo: "#0A1018",
+  sin_keyword: "#9CD5F8",
+  sin_string: "#A6D9A0",
+  sin_number: "#F0C27D",
+  sin_comment: "#5F7084",
+  sin_funcao: "#DCE9F8",
+  sin_builtin: "#72D6C8",
+  sin_operador: "#9AAABD",
 };
 
 export const PREDEFINIDOS = [
@@ -67,7 +76,7 @@ export const PREDEFINIDOS = [
     descricao: "Default. Smoked panels over the background.",
     skin: "vidro",
     theme: "dark",
-    accent: "#8CC4D4",
+    accent: "#7CC8F5",
     tokens: TOKENS_ESCUROS,
   },
   {
@@ -76,14 +85,22 @@ export const PREDEFINIDOS = [
     descricao: "Same glass, for light setups.",
     skin: "vidro",
     theme: "light",
-    accent: "#2F6F86",
+    accent: "#2478B8",
     tokens: {
-      window: "#E9EDF1",
-      panel: "#F7F9FB",
-      surface: "#E3E8EE",
-      text: "#15191F",
-      muted: "#5B6673",
-      border: "#CDD5DE",
+      window: "#EEF2F7",
+      panel: "#FFFFFF",
+      surface: "#E7EDF5",
+      text: "#0F1724",
+      muted: "#5B6B7E",
+      border: "#D2DCE8",
+      editor_fundo: "#FBFCFE",
+      sin_keyword: "#1D5FA8",
+      sin_string: "#347A3F",
+      sin_number: "#9A6110",
+      sin_comment: "#7D8A99",
+      sin_funcao: "#1E2E42",
+      sin_builtin: "#0C7C72",
+      sin_operador: "#506176",
     },
   },
   {
@@ -92,14 +109,22 @@ export const PREDEFINIDOS = [
     descricao: "Pure black, good for OLED screens.",
     skin: "vidro",
     theme: "amoled",
-    accent: "#9BD4E4",
+    accent: "#7CC8F5",
     tokens: {
       window: "#000000",
-      panel: "#050506",
-      surface: "#101012",
-      text: "#F2F2F2",
-      muted: "#7D7D85",
-      border: "#1C1C20",
+      panel: "#07090D",
+      surface: "#11161E",
+      text: "#EEF3F8",
+      muted: "#7F8B9B",
+      border: "#1D2633",
+      editor_fundo: "#04070A",
+      sin_keyword: "#8FD0F8",
+      sin_string: "#A2D8A0",
+      sin_number: "#EEC27F",
+      sin_comment: "#5B6B7E",
+      sin_funcao: "#DCE9F8",
+      sin_builtin: "#70D4C8",
+      sin_operador: "#93A4B8",
     },
   },
   {
@@ -174,8 +199,8 @@ export const PREDEFINIDOS = [
     tokens: {
       window: "#E9ECF0", panel: "#FFFFFF", surface: "#EEF1F5", text: "#1A1D23",
       muted: "#5F6672", border: "#D0D6DE", editor_fundo: "#FBFCFD",
-      sin_keyword: "#1F5FD0", sin_string: "#3F7A34", sin_number: "#9A6A12", sin_comment: "#8A8F8B",
-      sin_funcao: "#243447", sin_builtin: "#0F766E", sin_operador: "#5A625F",
+      sin_keyword: "#1D5FA8", sin_string: "#347A3F", sin_number: "#9A6110", sin_comment: "#7D8A99",
+      sin_funcao: "#1E2E42", sin_builtin: "#0C7C72", sin_operador: "#506176",
     },
   },
   {
@@ -321,26 +346,15 @@ function aplicarCoresEditor(raiz, tokens) {
 
 function aplicarSintaxe(raiz, tema) {
   if (tema.theme === "light") {
-    Object.entries({
-      "--sin-keyword": "#1F5FD0",
-      "--sin-string": "#3F7A34",
-      "--sin-number": "#9A6A12",
-      "--sin-comment": "#8A8F8B",
-      "--sin-funcao": "#243447",
-      "--sin-builtin": "#0F766E",
-      "--sin-operador": "#5A625F",
-    }).forEach(([k, v]) => raiz.style.setProperty(k, v));
+    Object.entries(SINTAXE_PADRAO.light).forEach(([chave, valor]) => {
+      raiz.style.setProperty(`--${chave.replaceAll("_", "-")}`, valor);
+    });
     return;
   }
   raiz.style.setProperty("--sin-keyword", `color-mix(in srgb, ${tema.accent} 72%, white)`);
-  Object.entries({
-    "--sin-string": "#9BCE8A",
-    "--sin-number": "#E7B75F",
-    "--sin-comment": "#5D6A7A",
-    "--sin-funcao": "#D5E4F6",
-    "--sin-builtin": "#6FD3C4",
-    "--sin-operador": "#93A2B4",
-  }).forEach(([k, v]) => raiz.style.setProperty(k, v));
+  Object.entries(SINTAXE_PADRAO.dark).forEach(([chave, valor]) => {
+    if (chave !== "sin_keyword") raiz.style.setProperty(`--${chave.replaceAll("_", "-")}`, valor);
+  });
 }
 
 function aplicarFundo(raiz, tema) {

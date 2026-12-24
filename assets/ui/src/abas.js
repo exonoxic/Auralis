@@ -175,7 +175,7 @@ export function removerAba(indice) {
 }
 
 /** Cores de marcação da aba: só visual, ficam na sessão (não vão para o ui.json). */
-const CORES_ABA = ["#8CC4D4", "#59C98B", "#E7B75F", "#FF7B72", "#B58CFF"];
+const CORES_ABA = ["#7CC8F5", "#72D6A0", "#F0C27D", "#FF8078", "#B7A4FF"];
 
 export function renderAbas() {
   const alvo = $("#abas");

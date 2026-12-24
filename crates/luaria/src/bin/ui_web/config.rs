@@ -36,13 +36,13 @@ pub fn tema_padrao() -> Value {
     json!({
         "preset": "vidro-escuro",
         "skin": "vidro",
-        "accent": "#8CC4D4",
+        "accent": "#7CC8F5",
         "theme": "dark",
         "editor_font_size": 13,
         "editor_font_family": "IBM Plex Mono",
         "density": "comfortable",
-        "panel_opacity": 0.7,
-        "panel_blur": 14,
+        "panel_opacity": 0.82,
+        "panel_blur": 18,
         "panel_radius": 12,
         "nav": "centro",
         "wallpaper": "",
@@ -54,12 +54,20 @@ pub fn tema_padrao() -> Value {
         "nome_usuario": "",
         "temas_personalizados": [],
         "tokens": {
-            "window": "#1A2130",
-            "panel": "#2A3142",
-            "surface": "#363E52",
-            "text": "#EEF3F9",
-            "muted": "#AEB9C9",
-            "border": "#4B5670"
+            "window": "#0B111A",
+            "panel": "#121B29",
+            "surface": "#1B2738",
+            "text": "#EDF4FB",
+            "muted": "#8D9DB2",
+            "border": "#27364A",
+            "editor_fundo": "#0A1018",
+            "sin_keyword": "#9CD5F8",
+            "sin_string": "#A6D9A0",
+            "sin_number": "#F0C27D",
+            "sin_comment": "#5F7084",
+            "sin_funcao": "#DCE9F8",
+            "sin_builtin": "#72D6C8",
+            "sin_operador": "#9AAABD"
         }
     })
 }
@@ -207,7 +215,7 @@ fn temas_de(v: &Value, padrao: &Value) -> Value {
         .map(|t| {
             json!({
                 "nome": texto_de(&t["nome"], 40, "Tema"),
-                "accent": cor(&t["accent"], "#8CC4D4"),
+                "accent": cor(&t["accent"], "#7CC8F5"),
                 "theme": escolha(&t["theme"], &MODOS, "dark"),
                 "tokens": tokens_de(&t["tokens"], &padrao["tokens"]),
             })
@@ -235,13 +243,13 @@ pub fn normalizar_tema(tema: Value) -> Value {
     json!({
         "preset": texto_de(&t["preset"], 40, "vidro-escuro"),
         "skin": escolha(&t["skin"], &SKINS, "vidro"),
-        "accent": cor(&t["accent"], "#8CC4D4"),
+        "accent": cor(&t["accent"], "#7CC8F5"),
         "theme": escolha(&t["theme"], &MODOS, "dark"),
         "editor_font_size": inteiro(&t["editor_font_size"], 10, 22, 13),
         "editor_font_family": escolha(&t["editor_font_family"], &FONTES, "IBM Plex Mono"),
         "density": escolha(&t["density"], &DENSIDADES, "comfortable"),
-        "panel_opacity": decimal(&t["panel_opacity"], 0.35, 1.0, 0.7),
-        "panel_blur": inteiro(&t["panel_blur"], 0, 40, 14),
+        "panel_opacity": decimal(&t["panel_opacity"], 0.35, 1.0, 0.82),
+        "panel_blur": inteiro(&t["panel_blur"], 0, 40, 18),
         "panel_radius": inteiro(&t["panel_radius"], 0, 24, 12),
         "nav": escolha(&t["nav"], &NAVS, "centro"),
         "wallpaper": fundo_valido(&t["wallpaper"]),
@@ -414,7 +422,7 @@ mod testes {
         }));
         assert_eq!(tema["skin"], "vidro");
         assert_eq!(tema["panel_opacity"], 1.0);
-        assert_eq!(tema["tokens"]["window"], "#1A2130");
+        assert_eq!(tema["tokens"]["window"], "#0B111A");
         assert_eq!(tema["nav"], "esquerda");
     }
 

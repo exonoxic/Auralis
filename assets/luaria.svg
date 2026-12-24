@@ -1,6 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect x="6" y="6" width="116" height="116" rx="28" fill="#0d0f12" stroke="#232830" stroke-width="2"/>
-  <path d="M40 43 L61 64 L40 85" fill="none" stroke="#4C8DFF" stroke-width="12"
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111C2C"/>
+      <stop offset="1" stop-color="#080D15"/>
+    </linearGradient>
+    <linearGradient id="traco" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9DD8FA"/>
+      <stop offset="1" stop-color="#5EAEF2"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#fundo)" stroke="#27364A" stroke-width="2"/>
+  <path d="M40 43 L61 64 L40 85" fill="none" stroke="url(#traco)" stroke-width="12"
         stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M73 85 H91" fill="none" stroke="#4C8DFF" stroke-width="12" stroke-linecap="round"/>
+  <path d="M73 85 H91" fill="none" stroke="url(#traco)" stroke-width="12" stroke-linecap="round"/>
 </svg>
