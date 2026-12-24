@@ -1918,7 +1918,9 @@ pub fn compilar(fonte: &str) -> Result<Vec<u8>, String> {
             }
         }
     };
-    let arq = std::env::temp_dir().join(format!("luaria-{}.lua", std::process::id()));
+    static COMPILA_SEQ: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let seq = COMPILA_SEQ.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let arq = std::env::temp_dir().join(format!("luaria-{}-{seq}.lua", std::process::id()));
     std::fs::write(&arq, fonte).map_err(|e| format!("{exe:?}: {e}"))?;
     // -O0 de propósito: com -O1+ o compilador emite FASTCALL1 para builtins
     // (`type`, etc.) e a VM do cliente executa o builtin errado (medido:
