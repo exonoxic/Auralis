@@ -47,6 +47,23 @@ Executa Luau dentro do cliente Roblox Android x86_64 rodando no Mocktail no Linu
 
 O motor espera uma chamada real de `luaD_call` para pendurar a execução. Se o cliente estiver no menu, a execução espera até 20 s e tenta de novo.
 
+## Instalação rápida (Linux x86_64)
+
+O instalador baixa a release mais recente do Auralis e confere o SHA-256,
+instala binários/ícones/atalho e avisos de licença, instala o Flatpak fixo do
+**Nightcap 0.7.0** (mascarado contra atualizações) e compila o `luau-compile`
+uma vez:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/exonoxic/Auralis/main/install.sh -o /tmp/auralis-install.sh
+less /tmp/auralis-install.sh        # opcional: revisar antes de rodar
+bash /tmp/auralis-install.sh
+```
+
+Opções: `--skip-nightcap`, `--skip-luau`, `--skip-deps`. Para escolher a
+release use `AURALIS_VERSION=v1.1.0`. Depois abra o Nightcap 0.7.0, entre numa
+experiência Roblox (2.749.1427) e abra o **Auralis**.
+
 ## Compilar e instalar
 
 ```bash

@@ -61,6 +61,23 @@ The project ships a webview UI (served over a local HTTP server on `127.0.0.1`),
 
 The engine waits for a real `luaD_call` to hook into. If the client is in the menu, execution waits up to 20 s and tries again.
 
+## Quick install (Linux x86_64)
+
+The installer downloads the latest Auralis release and verifies its SHA-256
+checksum, installs the binaries/icons/desktop launcher and license notices,
+installs the pinned **Nightcap 0.7.0** Flatpak bundle (masked against updates),
+and builds `luau-compile` once:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/exonoxic/Auralis/main/install.sh -o /tmp/auralis-install.sh
+less /tmp/auralis-install.sh        # optional: review before running
+bash /tmp/auralis-install.sh
+```
+
+Useful flags: `--skip-nightcap`, `--skip-luau`, `--skip-deps`. Override the
+release with `AURALIS_VERSION=v1.1.0`. After installing, open Nightcap 0.7.0,
+join a Roblox experience (Roblox 2.749.1427), then launch **Auralis**.
+
 ## Build and install
 
 ```bash
