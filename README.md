@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" alt="Auralis" width="112"></p>
+
 <h1 align="center">Auralis</h1>
 
 <p align="center">

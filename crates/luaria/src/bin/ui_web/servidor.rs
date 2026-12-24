@@ -108,6 +108,12 @@ const ESTATICOS: &[(&str, &str, &str, &[u8])] = &[
         include_bytes!("../../../../../assets/luaria.svg"),
     ),
     (
+        "/logo.png",
+        "image/png",
+        "../logo.png",
+        include_bytes!("../../../../../assets/logo.png"),
+    ),
+    (
         "/fontes/ibm-plex-sans-400.woff2",
         "font/woff2",
         "fontes/ibm-plex-sans-400.woff2",

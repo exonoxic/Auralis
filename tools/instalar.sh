@@ -48,13 +48,16 @@ converter_svg() { # $1 origem, $2 destino, $3 lado em px
 }
 
 PNGS=0
-for lado in 48 64 128 256; do
+for lado in 48 64 128 256 512; do
     destino="$DADOS/icons/hicolor/${lado}x${lado}/apps"
     install -d "$destino"
-    if converter_svg assets/luaria.svg "$destino/luaria.png" "$lado"; then
+    if [ -f "assets/icons/${lado}.png" ]; then
+        install -m 0644 "assets/icons/${lado}.png" "$destino/luaria.png"
+        PNGS=$((PNGS + 1))
+    elif converter_svg assets/luaria.svg "$destino/luaria.png" "$lado"; then
         PNGS=$((PNGS + 1))
     else
-        echo "aviso: nenhum conversor de SVG (rsvg-convert/magick/inkscape/cairosvg); só o SVG cobre" >&2
+        echo "aviso: nenhum ícone pré-renderizado nem conversor de SVG; só o SVG cobre" >&2
         break
     fi
 done
@@ -94,7 +97,7 @@ if [ -x "$BIN/luaria-gtk" ]; then echo "  $BIN/luaria-gtk (fallback GTK puro)"; 
 echo "  $BIN/luaria-cli"
 echo "  $ICONES/luaria.svg"
 if [ "$PNGS" -gt 0 ]; then
-    echo "  $DADOS/icons/hicolor/(48, 64, 128, 256) apps/luaria.png ($PNGS tamanhos)"
+    echo "  $DADOS/icons/hicolor/(48, 64, 128, 256, 512) apps/luaria.png ($PNGS tamanhos)"
 fi
 echo "  $DESKTOP"
 
