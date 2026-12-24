@@ -30,4 +30,5 @@ export const estado = {
   atividade: {},
   atividadeModo: "diario",
   secao: "interface",
+  atualizacao: null,
 };

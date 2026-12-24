@@ -90,6 +90,10 @@
         </nav>
 
         <div class="barra-dir">
+          <button class="atualizar" id="btn-atualizar" hidden>
+            <svg class="icone"><use href="#i-recarregar" /></svg>
+            <span id="btn-atualizar-texto">Update</span>
+          </button>
           <button class="conexao" id="conexao" title="Client status">
             <span class="conexao-ponto" aria-hidden="true"></span>
             <span class="conexao-texto" id="conexao-texto">disconnected</span>
@@ -313,6 +317,7 @@
               <button class="ajustes-item ativo" data-secao="interface"><svg class="icone"><use href="#i-janelas" /></svg>Interface</button>
               <button class="ajustes-item" data-secao="editor"><svg class="icone"><use href="#i-code" /></svg>Editor</button>
               <button class="ajustes-item" data-secao="cliente"><svg class="icone"><use href="#i-plugue" /></svg>Client</button>
+              <button class="ajustes-item" data-secao="updates"><svg class="icone"><use href="#i-recarregar" /></svg>Updates</button>
               <button class="ajustes-item" data-secao="atalhos"><svg class="icone"><use href="#i-teclado" /></svg>Shortcuts</button>
               <button class="ajustes-item" data-secao="temas"><svg class="icone"><use href="#i-pincel" /></svg>Themes</button>
               <span class="ajustes-estado" id="ajustes-estado" aria-live="polite">saved</span>
@@ -440,6 +445,34 @@
                     <div><dt>prelude</dt><dd class="mono" id="diag-prelude">—</dd></div>
                   </dl>
                 </div>
+              </section>
+
+              <section class="secao" data-secao="updates">
+                <header class="secao-topo"><span class="rotulo">updates</span><h2>Updates</h2></header>
+                <div class="grupo">
+                  <div class="linha">
+                    <div class="linha-texto">
+                      <span class="rotulo-campo">Current version</span>
+                      <p id="update-details">—</p>
+                    </div>
+                    <div class="linha-controle"><span class="valor" id="update-current">—</span></div>
+                  </div>
+                  <div class="linha">
+                    <div class="linha-texto">
+                      <span class="rotulo-campo">Update source</span>
+                      <p id="update-mode">—</p>
+                    </div>
+                    <div class="linha-controle"><button class="btn" id="btn-verificar-update">Check now</button></div>
+                  </div>
+                  <div class="linha">
+                    <div class="linha-texto">
+                      <span class="rotulo-campo">Status</span>
+                      <p id="update-status">—</p>
+                    </div>
+                    <div class="linha-controle"><button class="btn btn-primario" id="btn-aplicar-update" hidden>Update &amp; restart</button></div>
+                  </div>
+                </div>
+                <div class="grupo update-notas" id="update-notes" hidden></div>
               </section>
 
               <section class="secao" data-secao="atalhos">

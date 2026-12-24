@@ -12,6 +12,7 @@ use std::time::Duration;
 
 use serde_json::{json, Value};
 
+use super::atualizacao;
 use super::clientes_api::{self, AlvoClientes};
 use super::config;
 use super::pastas;
@@ -253,6 +254,24 @@ fn despachar(pedido: &Pedido, estado: &Arc<Estado>, janela: &Sender<AcaoJanela>)
         ("POST", "/api/clientes/alvo") => clientes_api::definir_alvo(estado, &pedido.corpo),
         ("GET", "/api/headshot") => clientes_api::headshot(&pedido.query),
         ("POST", "/api/tema") => salvar_tema(pedido),
+        ("GET", "/api/update") => json_de(200, &atualizacao::status()),
+        ("POST", "/api/update/check") => {
+            atualizacao::solicitar_verificacao();
+            json_de(200, &atualizacao::status())
+        }
+        ("POST", "/api/update/apply") => match atualizacao::aplicar() {
+            Ok(valor) => {
+                if valor["service_active"] == false {
+                    let janela = janela.clone();
+                    std::thread::spawn(move || {
+                        std::thread::sleep(Duration::from_millis(450));
+                        let _ = janela.send(AcaoJanela::Fechar);
+                    });
+                }
+                json_de(200, &valor)
+            }
+            Err(e) => json_de(400, &json!({"ok": false, "erro": e})),
+        },
         ("POST", "/api/janela") => acao_janela(pedido, janela),
         _ => json_de(404, &json!({"ok": false, "erro": "route not found"})),
     }

@@ -115,6 +115,35 @@
   min-width: 0;
 }
 
+.atualizar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--acento) 55%, var(--borda));
+  border-radius: 999px;
+  background: var(--acento-suave);
+  color: var(--texto);
+  font: 500 12px/1 var(--fonte-ui);
+  white-space: nowrap;
+}
+
+.atualizar .icone {
+  width: 13px;
+  height: 13px;
+  color: var(--acento);
+}
+
+.atualizar:hover:not(:disabled) {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 24%, transparent);
+}
+
+.atualizar:disabled {
+  opacity: 0.65;
+}
+
 .conexao {
   display: inline-flex;
   align-items: center;

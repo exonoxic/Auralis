@@ -149,9 +149,18 @@ cd assets/ui && npm ci && npm run build
 
 Código sob [MIT](LICENSE). Auralis é um fork modificado do [Luaria](https://github.com/VitzS7/luaria), dos Luaria contributors; o aviso de copyright MIT original foi preservado em `LICENSE`. Bibliotecas de terceiros e seus textos de licença em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+## Atualizações automáticas
+
+O Auralis verifica atualizações ao iniciar e a cada 6 horas, baixando em segundo plano. Ele nunca reinicia enquanto um script está rodando — clique em **Update & restart** quando quiser aplicar.
+
+- **Instalações por GitHub Releases:** baixa `auralis-linux-x86_64.tar.gz` e `SHA256SUMS` da última release, confere o SHA-256 e substitui binários e ícones ao reiniciar.
+- **Instalações por código-fonte:** se detectar um checkout git com remote `origin` e Cargo, busca o `origin` e oferece pull + rebuild + reinstalação.
+
+O repositório padrão é `exonoxic/Auralis`. Use `AURALIS_UPDATE_REPO` para trocar, `AURALIS_UPDATE_MODE` (`release`, `source`, `off`) para escolher o modo, ou `AURALIS_UPDATE_CHECK=0` para desligar as verificações.
+
 ## Releases e binários
 
-Não distribuímos binários pré-compilados. Releases oficiais só saem deste repositório. Se você encontrar um executável "do Auralis" em outro site, fork ou release, desconfie: não é nosso.
+As releases são geradas pelo GitHub Actions quando uma tag `v*` é enviada. Não distribuímos binários pré-compilados fora deste repositório. Releases oficiais só saem deste repositório. Se você encontrar um executável "do Auralis" em outro site, fork ou release, desconfie: não é nosso.
 
 ## Aviso legal
 

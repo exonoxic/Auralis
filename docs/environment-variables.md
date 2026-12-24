@@ -23,6 +23,17 @@ Every variable the code reads. None is required.
 | `LUARIA_DEV` | off | `1` reads `assets/ui/` from disk, relative to the current directory |
 | `LUARIA_VISTA`, `LUARIA_ARQUIVO` | empty | Open the UI straight into a view or file (development use) |
 
+## Updates
+
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `AURALIS_UPDATE_MODE` | `auto` | `release` (GitHub Releases), `source` (git pull + rebuild), `off`. Auto uses source when a checkout with an `origin` remote and Cargo is detected, otherwise Releases |
+| `AURALIS_UPDATE_REPO` | `exonoxic/Auralis` | GitHub `owner/repo` queried for the latest release |
+| `AURALIS_UPDATE_CHECK` | on | `0` disables automatic update checks |
+| `AURALIS_SOURCE_DIR` | detected checkout | Source checkout directory for source mode |
+| `AURALIS_UPDATE_API` | `https://api.github.com` | GitHub API base URL (useful for mirrors or local testing) |
+| `AURALIS_BIN_DIR` | `~/.local/bin` | Where release updates install binaries |
+
 ## Diagnostics
 
 | Variable | Effect |

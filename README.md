@@ -167,9 +167,18 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Contributions must follow the [Co
 
 Code is licensed under [MIT](LICENSE). Auralis is a modified fork of [Luaria](https://github.com/VitzS7/luaria) by the Luaria contributors; the original MIT copyright notice is preserved in `LICENSE`. Third-party libraries and their license texts are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+## Auto-updates
+
+Auralis checks for updates shortly after launch and every 6 hours, then downloads them in the background. It never restarts while a script is running — click **Update & restart** when you are ready.
+
+- **GitHub Releases installs:** downloads `auralis-linux-x86_64.tar.gz` and `SHA256SUMS` from the latest release, verifies the SHA-256 checksum, and replaces the installed binaries and icons on restart.
+- **Source installs:** if Auralis detects a git checkout with an `origin` remote and Cargo, it fetches `origin` and offers a pull + rebuild + reinstall restart.
+
+The repo defaults to `exonoxic/Auralis`. Override it with `AURALIS_UPDATE_REPO`, choose `release`, `source`, or `off` with `AURALIS_UPDATE_MODE`, or disable checks with `AURALIS_UPDATE_CHECK=0`.
+
 ## Releases and binaries
 
-We do not distribute precompiled binaries. Official releases are published only in this repository. If you find an executable "of Auralis" on another site, fork or release, be suspicious: it is not ours.
+Releases are built by GitHub Actions when a `v*` tag is pushed. We do not distribute precompiled binaries outside this repository. Official releases are published only in this repository. If you find an executable "of Auralis" on another site, fork or release, be suspicious: it is not ours.
 
 ## Disclaimer
 

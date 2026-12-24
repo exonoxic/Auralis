@@ -16,6 +16,8 @@ mod servidor;
 mod pastas;
 #[path = "ui_web/clientes_api.rs"]
 mod clientes_api;
+#[path = "ui_web/atualizacao.rs"]
+mod atualizacao;
 
 use std::cell::RefCell;
 use std::sync::mpsc::{channel, Receiver};
@@ -29,6 +31,7 @@ use servidor::AcaoJanela;
 fn main() -> gtk::glib::ExitCode {
     let estado = estado::Estado::novo();
     pastas::garantir_pastas();
+    atualizacao::iniciar();
     let (tx_janela, rx_janela) = channel::<AcaoJanela>();
     let porta = match servidor::iniciar(estado.clone(), tx_janela) {
         Ok(p) => p,

@@ -103,6 +103,14 @@
   overflow: hidden;
 }
 
+.update-notas {
+  padding: 12px 16px;
+  color: var(--texto-suave);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
 .linha {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

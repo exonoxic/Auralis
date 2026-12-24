@@ -15,6 +15,7 @@ import { ligarScripts, renderGrade } from "./scripts.js";
 import { ligarHub } from "./hub.js";
 import { ligarAjustes, renderAjustes } from "./ajustes.js";
 import { abrirConta, ligarDialogos } from "./conta.js";
+import { ligarAtualizacao } from "./atualizacao.js";
 import { toast } from "./dialogo.js";
 import { atalhoDeAbas } from "./atalhos.js";
 
@@ -68,6 +69,7 @@ function ligarTudo() {
   ligarScripts();
   ligarHub();
   ligarAjustes();
+  ligarAtualizacao();
   ligarHome();
   ligarDialogos();
   ligarTeclado();
