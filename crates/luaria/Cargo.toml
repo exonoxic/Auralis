@@ -1,6 +1,6 @@
 [package]
 name = "luaria"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
 description = "Auralis — executor de scripts Luau para o cliente Roblox x86_64 rodando no Mocktail (Linux)"
 

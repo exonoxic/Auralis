@@ -1,7 +1,7 @@
 {
   "name": "luaria-ui",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "UI webview do executor Auralis",
   "scripts": {
     "build": "esbuild src/app.js --bundle --minify --format=iife --target=es2020 --outfile=app.js"

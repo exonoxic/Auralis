@@ -515,7 +515,7 @@ fn processar(req: &Value) -> Option<Value> {
             json!({
                 "protocolVersion": PROTOCOL_VERSION,
                 "capabilities": { "tools": {} },
-                "serverInfo": { "name": "luaria", "version": "0.1.0" },
+                "serverInfo": { "name": "luaria", "version": "1.0.0" },
                 "instructions": "Auralis runs Luau in the Roblox Android client hosted by Nightcap/Mocktail on this machine. Use status to check the client, execute to run Luau code in the current experience, and client_logs to read Roblox output. Requires Roblox to be in an experience (not the menu)."
             }),
         )),

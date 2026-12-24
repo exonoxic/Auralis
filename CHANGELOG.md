@@ -1,8 +1,13 @@
 # Changelog
 
-## 0.1.0
+## 1.0.0
 
-First public release.
+First public Auralis release.
+
+- Auralis branding: new logo, luminous dark-glass UI, refreshed syntax palette and aurora backdrop.
+- Automatic updates: GitHub Releases with SHA-256 verification, plus git pull + rebuild mode for source checkouts.
+- Rebuilt engine compatibility for Nightcap 0.7.0 / Roblox 2.749.1427: stack-reallocation-safe `luaD_call`, fixed native bridge offsets, selective native helpers.
+- Staff application auto-role, role picker, tickets, verification and community bot integration (separate repository/project).
 
 - Luau executor for the Roblox Android x86_64 client in Mocktail: ptrace injection, bytecode translation, calls into the client's real `luau_load` and `luaD_call`.
 - Webview UI (editor, scripts library, settings and themes), GTK4 fallback UI and `luaria-cli`.
