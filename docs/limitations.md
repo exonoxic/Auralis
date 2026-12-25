@@ -59,4 +59,4 @@ These need a new stub written by hand and validated live, one function at a time
 
 ## Experimental
 
-`debug.setconstant` and `debug.setupvalue` are implemented as natives with a GC write barrier. They were validated offline only and have not been confirmed on a live client yet. `setconstant` requires the new constant to have the same type as the old one and errors otherwise.
+`debug.setconstant` and `debug.setupvalue` are implemented as natives with a GC write barrier and have been live-tested on Roblox 2.749.1427. `setconstant` requires the new constant to have the same type as the old one and errors otherwise.

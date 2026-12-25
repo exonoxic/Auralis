@@ -907,22 +907,23 @@ impl Motor {
                 return None;
             }
         };
-        // Só as nativas já conferidas contra o payload 2.749 ficam ligadas:
-        // getrawmetatable (não depende de layout interno) e a ponte binária
-        // host<->jogo (pe/pr, com os offsets de lua_State/TValue do LAYOUT_2749).
-        // As demais usam offsets de Closure/Proto que mudaram neste build e
-        // ficam desligadas até serem medidas de novo (nil = API ausente).
+        // Todas as nativas abaixo estão medidas para o payload 2.749.1427
+        // (build b058394e...): lua_State/TValue do LAYOUT_2749, Closure
+        // (isC +0x3, nups +0x6, Proto +0x18, uprefs +0x20/+0x30),
+        // Proto (k +0x70, sizek +0xa8), TString (len +0x14, dados +0x18),
+        // LuaTable (readonly +0x4, array +0x20), cabeçalho GC
+        // (marked +0x0, tt +0x1, memcat +0x2) e global.currentwhite +0x44.
         Some([
             stub + nativas::OFF_GETRAWMETATABLE,
-            0, // setrawmetatable
-            0, // setreadonly
-            0, // getconstant
-            0, // getupvalue
-            0, // getgc
+            stub + nativas::OFF_SETRAWMETATABLE,
+            stub + nativas::OFF_SETREADONLY,
+            stub + nativas::OFF_GETCONSTANT,
+            stub + nativas::OFF_GETUPVALUE,
+            stub + nativas::OFF_GETGC,
             pagina + ponte_nativas::OFF_PE as u64,
             pagina + ponte_nativas::OFF_PR as u64,
-            0, // setconstant
-            0, // setupvalue
+            pagina + ponte_nativas::OFF_SK as u64,
+            pagina + ponte_nativas::OFF_SU as u64,
         ])
     }
 

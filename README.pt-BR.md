@@ -33,7 +33,7 @@ Executa Luau dentro do cliente Roblox Android x86_64 rodando no Mocktail no Linu
 
 - **UNC: 58/83** na última medição (25 falhas). Não prometemos 100%.
 - **sUNC:** não medido publicamente.
-- `debug.setconstant` e `debug.setupvalue` existem como nativas com barreira do GC, mas ainda são **experimentais**: validadas só offline, ainda não em cliente real.
+- `debug.setconstant` e `debug.setupvalue` existem como nativas com barreira do GC e foram validadas ao vivo no Roblox 2.749.1427; o `setconstant` exige que a constante nova tenha o mesmo tipo da antiga e dá erro caso contrário.
 - Funções que dependem de código nativo ainda não existente (`hookfunction`, `getconnections`, `getproto`, etc.) estão listadas em [docs/pt-BR/limitations.md](docs/pt-BR/limitations.md).
 
 ## Requisitos

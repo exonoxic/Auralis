@@ -59,4 +59,4 @@ Precisam de um stub novo escrito à mão e validado ao vivo, uma função por ve
 
 ## Experimental
 
-`debug.setconstant` e `debug.setupvalue` existem como nativas com barreira do GC. Foram validadas só offline e ainda não foram confirmadas em cliente real. O `setconstant` exige que a constante nova tenha o mesmo tipo da antiga e dá erro caso contrário.
+`debug.setconstant` e `debug.setupvalue` existem como nativas com barreira do GC e foram validadas ao vivo no Roblox 2.749.1427. O `setconstant` exige que a constante nova tenha o mesmo tipo da antiga e dá erro caso contrário.

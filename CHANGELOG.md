@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Re-enabled and live-tested all remaining native helpers on Roblox 2.749.1427: `setrawmetatable`, `setreadonly`, `getconstant`, `getupvalue`, `getgc`, `setconstant` and `setupvalue` (measured Closure/Proto/GC/LuaTable offsets for payload 24086).
+
 ## 1.1.0
 
 - Relicensed Auralis under the GNU General Public License v3.0 or later (GPL-3.0-or-later). The original Luaria MIT notice is preserved in `LICENSES/Luaria-MIT.txt`; Auralis 1.0.0 remains available under MIT.
